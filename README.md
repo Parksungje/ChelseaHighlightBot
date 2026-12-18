@@ -38,6 +38,25 @@ Scorebat 무료 API에서 첼시 FC의 최신 경기 하이라이트를 찾아 �
 ## 구조
 
 ```
-index.js        봇 진입점 (커맨드 등록, 하이라이트 조회, 임베드 생성)
-.env.example    환경 변수 예시
+index.js                              조립 지점 (의존성 생성과 연결, 봇 실행)
+src/
+├── config/loadConfig.js              환경 변수 검증
+├── highlights/
+│   ├── ScorebatClient.js             Scorebat API 호출
+│   ├── HighlightService.js           팀 키워드로 최신 경기 찾기
+│   └── Highlight.js                  API 응답을 도메인 객체로 변환
+├── discord/
+│   ├── HighlightMessageBuilder.js    임베드·버튼 메시지 생성
+│   ├── CommandRouter.js              커맨드 분기와 오류 응답
+│   └── CommandRegistrar.js           슬래시 커맨드 등록
+└── commands/ChelseaCommand.js        /chelsea 커맨드
+test/                                 node:test 단위 테스트
+```
+
+각 클래스는 생성자로 의존성을 받습니다. 새 커맨드는 `definition`과 `execute(interaction)`을 가진 클래스를 만들어 `index.js`의 `CommandRouter`에 추가하면 됩니다.
+
+## 테스트
+
+```bash
+npm test
 ```
