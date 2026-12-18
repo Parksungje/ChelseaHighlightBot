@@ -1,17 +1,21 @@
 {
-  "name": "chealseabot",
+  "name": "chelsea-highlight-bot",
   "version": "1.0.0",
-  "description": "",
+  "description": "Discord bot that posts the latest Chelsea FC match highlight via the Scorebat API",
   "license": "ISC",
   "author": "",
   "type": "module",
-  "main": "index.mjs",
+  "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js",
+    "check": "node --check index.js"
   },
   "dependencies": {
     "axios": "^1.13.2",
     "discord.js": "^14.25.1",
     "dotenv": "^17.2.3"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }
